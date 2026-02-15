@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judith 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff4d6d); 
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    padding: 10px;
+    position: relative;
+  }
+
+  body.oscuro {
+    background: radial-gradient(circle at top, #1a1a1a, #000);
+  }
+
+  /* CARTA */
+  .carta {
+    background: linear-gradient(145deg, #ffe0e9, #ffccd5); 
+    max-width: 700px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    color: #e63946;
+    animation: brillo 2s infinite alternate;
+  }
+
+  p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  .corazon {
+    font-size: 3em;
+    animation: latido 1.2s infinite;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 14px 34px;
+    font-size: 1.05em;
+    border: none;
+    border-radius: 35px;
+    cursor: pointer;
+    background: #e63946;
+    color: white;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+  }
+
+  button:hover { transform: translateY(-3px); }
+
+  .atrevido { background: #000; }
+  .intenso { display: none; background: linear-gradient(135deg, #ff4d6d, #000); }
+  .rosas { background: linear-gradient(135deg, #c9184a, #ff758f); }
+  .minijuegoBtn { background: #ff85a2; }
+
+  .sorpresa { display: none; margin-top: 18px; font-size: 1.2em; color: #e63946; }
+
+  /* MODALES */
+  .overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .modal {
+    background: #111;
+    color: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .modal h2 {
+    color: #ff4d6d;
+    animation: latido 1s infinite;
+  }
+
+  .secreto,
+  .repetido {
+    display: none;
+    margin-top: 15px;
+    color: #ff9fb2;
+    font-style: italic;
+  }
+
+  /* MINIJUEGOS */
+  .mini-juegos {
+    display: none;
+    max-width: 700px;
+    width: 95%;
+    background: #ffe0e9;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    font-size: 1rem;
+    color: #e63946;
+  }
+
+  .mini-juegos h3 { margin-top: 15px; color: #c9184a; }
+  .mini-juegos button { margin: 5px; font-size: 1em; padding: 8px 16px; border-radius: 25px; }
+  input { padding: 6px 10px; border-radius: 10px; border:none; margin-top:5px; }
+
+  @keyframes latido { 50% { transform: scale(1.3); } }
+  @keyframes brillo { to { text-shadow: 0 0 20px #ff4d6d; } }
+
+  /* CORAZONES Y ROSAS FLOTANTES */
+  .heart, .rosa {
+    position: absolute;
+    pointer-events: none;
+    animation: flotar linear forwards;
+  }
+
+  @keyframes flotar {
+    from { transform: translateY(100vh); opacity: 0; }
+    to { transform: translateY(-10vh); opacity: 1; }
+  }
+
+  /* DESTELLOS DE FONDO */
+  .destello {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    opacity: 0;
+    animation: brillar 3s infinite;
+  }
+
+  @keyframes brillar {
+    0%,100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- DESTELLOS DE FONDO -->
+<script>
+  for (let i = 0; i < 40; i++) {
+    const d = document.createElement("div");
+    d.className = "destello";
+    d.style.left = Math.random()*100 + "vw";
+    d.style.top = Math.random()*100 + "vh";
+    d.style.animationDuration = (2 + Math.random()*3) + "s";
+    d.style.width = (2 + Math.random()*6) + "px";
+    d.style.height = d.style.width;
+    document.body.appendChild(d);
+  }
+</script>
+
+<div class="carta">
+  <div class="corazon">❤️</div>
+  <h1>Judith</h1>
+
+  <p id="texto"></p>
+
+  <button onclick="mostrarSorpresa()">Presiona aquí 💌</button>
+  <button class="rosas" onclick="lluviaDeRosas()">Para ti 🌹</button>
+  <button class="atrevido" onclick="abrirModal()">Atrévete 😈</button>
+  <button class="intenso" id="btnIntenso" onclick="advertencia()">Solo si te atreves más 🔥</button>
+  <!-- NUEVO BOTÓN MINIJUEGOS -->
+  <button class="minijuegoBtn" onclick="mostrarMiniJuegos()">🎮 Minijuegos románticos</button>
+
+  <div class="sorpresa" id="sorpresa">
+    💖 Judith, ¿quieres ser mi Oshita? 💖
+  </div>
+
+  <p style="margin-top:25px;color:#e63946;">
+    Con todo mi cariño,<br><strong>Luis 💕</strong>
+  </p>
+</div>
+
+<!-- MODALES -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h2>Judith…</h2>
+    <p>
+      Sabía que ibas a tocar aquí 😏  
+      tranquila… me gusta que seas curiosa.
+    </p>
+    <button onclick="cerrarModal()">Cerrar 💕</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlayIntenso">
+  <div class="modal">
+    <h2>Judith… 💋</h2>
+    <p>
+      Sé que eres tímida…  
+      pero tambien me gusta tu otra tu
+      me encanta que seas caliente como yo
+
+      Conmigo nunca te quedes callada mami
+      tu dime cuando quieres que te detone 
+      y lo hago con tal de hacerte mia 😈🔥
+    </p>
+
+    <div class="secreto" id="secretoNoche">
+      Es tarde…  
+      y si llegaste hasta aquí a esta hora,  
+      es porque también pensaste en mí, Te amo 🌙💋
+    </div>
+
+    <div class="repetido" id="secretoRepetido">
+      Volviste…  
+      Ahora te tendre que detonar mamacita 😌🔥
+    </div>
+
+    <button onclick="cerrarModalIntenso()">Cerrar 💕</button>
+  </div>
+</div>
+
+<!-- SECCIÓN MINIJUEGOS -->
+<div class="mini-juegos" id="miniJuegos">
+  <h3>1️⃣ Adivina la palabra secreta</h3>
+  <p>¿Qué palabra describe lo que siento por ti? Empieza con "A" y termina con "o".</p>
+  <input type="text" id="respuesta1" placeholder="Tu respuesta">
+  <button onclick="verificar1()">Enviar 💌</button>
+  <p id="resultado1"></p>
+
+  <h3>2️⃣ Pulsa los corazones ❤️</h3>
+  <p>Haz click en tantos corazones como puedas en 10 segundos</p>
+  <button onclick="iniciarJuegoCorazones()">Iniciar</button>
+  <p id="puntajeCorazones"></p>
+
+  <h3>3️⃣ Elección romántica 🌹</h3>
+  <p>Elige una acción para ti</p>
+  <button onclick="eleccion('beso')">Beso 😘</button>
+  <button onclick="eleccion('abrazo')">Abrazo 💕</button>
+  <button onclick="eleccion('rosa')">Rosa 🌹</button>
+  <p id="resultadoEleccion"></p>
+</div>
+
+<script>
+/* TEXTO ANIMADO */
+const texto = `
+Judith, yo quería regalarte algo, pero para no meterte en problemas decidí hacerte una página, nena, con mucho cariño.
+
+Quería decirte que desde que te conocí eres la mujer que más he amado como nunca antes.
+En serio, eres alguien que necesito en mi vida.
+
+Eres mi princesa, y tal vez aún no sientas por mí lo mismo que yo siento por ti, pero yo te amaré sin importar lo que cueste.
+Incluso te esperaré el tiempo que sea necesario con tal de que algún día podamos estar juntos.
+
+Eres una chica muy tímida, pero también muy divertida.
+Me encanta pasar tiempo contigo. Sinceramente, amo que estés a mi lado;
+cada momento que hemos compartido lo he disfrutado como nunca antes, incluso a través de una pantalla.
+
+Te amo con todo mi corazón, con todo mi ser.
+Tal vez no tenga mucho que ofrecerte, pero te juro que todo el amor que siento por ti es sincero.
+Por nadie más he sentido esto que siento por ti.
+
+Te amo. ❤️
+`;
+
+let i = 0;
+function escribir() {
+  if (i < texto.length) {
+    document.getElementById("texto").innerHTML += texto.charAt(i);
+    i++;
+    setTimeout(escribir, 35);
+  } else {
+    document.getElementById("btnIntenso").style.display = "inline-block";
+  }
+}
+escribir();
+
+/* BOTONES */
+function mostrarSorpresa(){ document.getElementById("sorpresa").style.display="block"; }
+function abrirModal(){ document.getElementById("overlay").style.display="flex"; }
+function cerrarModal(){ document.getElementById("overlay").style.display="none"; }
+
+let advertencias = 0;
+function advertencia() {
+  const btn = document.getElementById("btnIntenso");
+  advertencias++;
+  if (advertencias === 1) btn.textContent = "¿Segura? 😳";
+  else if (advertencias === 2) btn.textContent = "No digas que no te avisé 😏";
+  else abrirModalIntenso();
+}
+
+function abrirModalIntenso() {
+  document.body.classList.add("oscuro");
+  document.getElementById("overlayIntenso").style.display="flex";
+
+  let veces = localStorage.getItem("intenso") || 0;
+  veces++;
+  localStorage.setItem("intenso", veces);
+
+  const hora = new Date().getHours();
+  if (hora >= 20 || hora <= 5) document.getElementById("secretoNoche").style.display="block";
+  if (veces > 1) document.getElementById("secretoRepetido").style.display="block";
+}
+
+function cerrarModalIntenso() {
+  document.body.classList.remove("oscuro");
+  document.getElementById("overlayIntenso").style.display="none";
+}
+
+/* CORAZONES Y ROSAS */
+function crearCorazon() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = (15+Math.random()*20)+"px";
+  h.style.animationDuration = (4+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+}
+setInterval(crearCorazon, window.innerWidth<600?600:350);
+
+function lluviaDeRosas() {
+  for (let i = 0; i < 25; i++) setTimeout(crearRosa, i*150);
+}
+function crearRosa() {
+  const r = document.createElement("div");
+  r.className = "rosa";
+  r.innerHTML = "🌹";
+  r.style.left = Math.random()*100+"vw";
+  r.style.fontSize = (20+Math.random()*25)+"px";
+  r.style.animationDuration = (5+Math.random()*4)+"s";
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),9000);
+}
+
+/* MINIJUEGOS */
+function mostrarMiniJuegos(){
+  const mj = document.getElementById("miniJuegos");
+  mj.style.display = mj.style.display==="none"?"block":"none";
+}
+
+/* Mini Juego 1 */
+function verificar1(){
+  const resp = document.getElementById("respuesta1").value.toLowerCase().trim();
+  document.getElementById("resultado1").textContent = (resp==="amor")?"¡Correcto! 💖":"Intenta de nuevo 😏";
+}
+
+/* Mini Juego 2 */
+let puntaje=0;
+function iniciarJuegoCorazones(){
+  puntaje=0;
+  document.getElementById("puntajeCorazones").textContent="Puntos: 0";
+  for(let i=0;i<30;i++) setTimeout(crearCorazonJuego, i*300);
+  setTimeout(()=>alert("Tiempo terminado 💖 Puntaje: "+puntaje),10000);
+}
+function crearCorazonJuego(){
+  const h = document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*90+"vw";
+  h.style.fontSize=(20+Math.random()*30)+"px";
+  h.style.animationDuration=(4+Math.random()*4)+"s";
+  h.addEventListener("click",()=>{puntaje++; document.getElementById("puntajeCorazones").textContent="Puntos: "+puntaje; h.remove();});
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+}
+
+/* Mini Juego 3 */
+function eleccion(opcion){
+  const res = document.getElementById("resultadoEleccion");
+  if(opcion==='beso') res.textContent="Recibiste un beso 😘 ¡Qué dulce!";
+  if(opcion==='abrazo') res.textContent="Un abrazo enorme 💕 ¡Me haces sonreír!";
+  if(opcion==='rosa') res.textContent="Te mando una rosa 🌹 ¡Solo para ti!";
+}
+</script>
+
+</body>
+</html>
